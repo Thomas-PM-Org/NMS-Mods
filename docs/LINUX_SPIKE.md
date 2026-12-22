@@ -19,12 +19,16 @@ Known risks, in the order they are likely to bite:
 Prerequisites: Steam, NMS installed and run at least once under Proton (so the prefix exists), `protontricks` installed.
 
 1. Find the prefix: `~/.local/share/Steam/steamapps/compatdata/275850/pfx`
-2. Install Windows Python into that prefix (64-bit, 3.10 to 3.13; NMS.py says 3.14 is not yet supported). Use `protontricks-launch --appid 275850 python-installer.exe`.
-3. In the same prefix, install the packages: `protontricks -c "python -m pip install nmspy" 275850` (adjust to however Python landed in the prefix).
-4. Put `spike/dump_inventories.py` in the NMS.py mods folder.
-5. Start NMS from Steam and get into a save.
-6. Start pyMHF **inside the same prefix**: `protontricks -c "python -m pymhf run nmspy" 275850`.
-7. Press F9 in game, or wait 30 s, and read the pyMHF log.
+2. Download the **Windows** 64-bit Python installer (3.13 recommended) from https://www.python.org/downloads/windows/ into `~/Downloads`, e.g. `python-3.13.1-amd64.exe`. This is not the Linux Python you already have.
+3. Run it inside the game's prefix, using the **absolute path** (protontricks-launch resolves relative names against the current directory):
+   `protontricks-launch --appid 275850 ~/Downloads/python-3.13.1-amd64.exe`
+   In the installer, tick **"Add python.exe to PATH"** before clicking Install.
+4. Check it landed: `protontricks -c "wine python --version" 275850`. Note the `wine` prefix: `protontricks -c` runs a *Linux* shell with the prefix set, so a bare `python` there is your Linux Python.
+5. Install the packages into the prefix's Python: `protontricks -c "wine python -m pip install nmspy" 275850`
+6. Put `spike/dump_inventories.py` in the NMS.py mods folder.
+7. Start NMS from Steam and get into a save.
+8. Start pyMHF **inside the same prefix**: `protontricks -c "wine python -m pymhf run nmspy" 275850`.
+9. Press F9 in game, or wait 30 s, and read the pyMHF log.
 
 ## Pass criteria
 
