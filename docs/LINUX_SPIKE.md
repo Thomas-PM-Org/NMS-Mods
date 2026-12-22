@@ -2,7 +2,7 @@
 
 **Status: works for read-only inventory access.** Verified on Kubuntu with native Steam, Proton - Experimental (prefix version 11.0-100), nmspy 187408.1, pymhf 0.2.6, Python 3.13.1 (Windows build, inside the game's prefix).
 
-Open problem: with pyMHF attached, the game stopped responding to the keyboard (mouse still worked). Suspected cause is the global `keyboard` hook used for mod hotkeys. The spike now has its hotkey off by default (`USE_HOTKEY = False`); see Results.
+Known limitation: registering any pyMHF hotkey (`@on_key_pressed`) makes the game ignore the keyboard under Wine (mouse still works). Confirmed by test: with the spike's hotkey removed, the keyboard works. Mods must not use pyMHF hotkeys here; use timers or other triggers.
 
 ## How it works
 
@@ -56,4 +56,12 @@ pyMHF's own game launch (`steam://rungameid`) hangs under Wine; always attach to
 - Procedural item ids (generated tech and weapons) contain non-text bytes and print as `\x80` escapes.
 - Ship tech inventory contains `SHIP_TELEPORT` entries, so the teleport-receiver rule can be derived from game memory. See the spike's `_log_ship_teleport`.
 - `maTeleportEndpoints` raised an error on first read; the spike now logs the full exception.
-- Keyboard input stopped working in game while pyMHF was attached; mouse worked. Clicking the game window did not restore it. Next test: hotkey disabled.
+- Registering a pyMHF hotkey (the `keyboard` library's global hook) made the game ignore the keyboard; removing it fixed it. Confirmed.
+- Teleport-receiver rule: active ship (`miPrimaryShip`) tech inventory held `SHIP_TELEPORT` with `FullyInstalled=True` and amount -1. Not yet checked against a ship that lacks the receiver.
+- `maTeleportEndpoints` returns a negative vector length (`__len__() should return >= 0`), so that field's offset or layout does not match this game build. Do not rely on it.
+- `mInventories[n]` indices do not obviously match NMS.py's `InventoryChoice` enum; the mapping from index to personal, freighter and container inventories is still to be worked out.
+
+## Logs
+
+The pyMHF log window also writes a file, `pymhf-<timestamp>.log`, into the log directory. With our config that is the game's `Binaries` folder:
+`ls -t ~/.local/share/Steam/steamapps/common/"No Man's Sky"/Binaries/pymhf-*.log | head -3`
