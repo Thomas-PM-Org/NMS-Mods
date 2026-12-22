@@ -1,7 +1,7 @@
 """Spike: read-only dump of player inventories via NMS.py / pyMHF.
 
 Verified on Linux (Proton Experimental) against nmspy 187408.1 / pymhf 0.2.6: attaches,
-reads real inventories. See docs/LINUX_SPIKE.md. Purpose: prove we can (1) get hooked into the game, (2) read
+reads real inventories. See docs/linux/procedure.md. Purpose: prove we can (1) get hooked into the game, (2) read
 the player state, (3) see inventory contents. Nothing here writes to the game.
 
 Install: drop this file in your NMS.py mods folder, then run `pymhf run nmspy`.

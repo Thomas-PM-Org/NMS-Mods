@@ -18,8 +18,12 @@ Quality-of-life inventory management mods for No Man's Sky.
 | `tests/` | Tests for the logic layer. Run with `pytest`. |
 | `spike/` | Throwaway experiments that need the running game. |
 | `docs/DESIGN.md` | Architecture and the no-advantage rule set. |
-| `docs/LINUX_SPIKE.md` | How to try the hooking framework under Proton. |
+| `docs/linux/` | The Linux/Proton experiment: decision, findings, and the procedure that worked. |
+
+## Platform
+
+Windows 11 (native) is the supported platform. We got the hooking framework reading real inventories under Linux/Proton, but it became unstable and was shelved; see [docs/linux/README.md](docs/linux/README.md). Revisit if Hello Games adds mod support or a native Linux build.
 
 ## Status
 
-Spike phase. Nothing here has been run against the game yet.
+Spike phase. The spike reads all of a player's inventories from the running game and the rules module encodes the access rules. No feature moves items yet.

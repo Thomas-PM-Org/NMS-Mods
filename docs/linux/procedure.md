@@ -1,6 +1,8 @@
-# Running pyMHF + NMS.py under Proton (Linux)
+# Procedure: running pyMHF + NMS.py under Proton (Linux)
 
-**Status: works for read-only inventory access.** Verified on Kubuntu with native Steam, Proton - Experimental (prefix version 11.0-100), nmspy 187408.1, pymhf 0.2.6, Python 3.13.1 (Windows build, inside the game's prefix).
+> Historical. This worked on 2026-12-22, then became unstable and Linux was shelved. See [README.md](README.md) for the decision and [findings.md](findings.md) for what went wrong.
+
+**Status when written: worked for read-only inventory access.** Verified on Kubuntu with native Steam, Proton - Experimental (prefix version 11.0-100), nmspy 187408.1, pymhf 0.2.6, Python 3.13.1 (Windows build, inside the game's prefix).
 
 Known limitation: registering any pyMHF hotkey (`@on_key_pressed`) makes the game ignore the keyboard under Wine (mouse still works). Confirmed by test: with the spike's hotkey removed, the keyboard works. Mods must not use pyMHF hotkeys here; use timers or other triggers.
 
