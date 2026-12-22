@@ -59,7 +59,8 @@ pyMHF's own game launch (`steam://rungameid`) hangs under Wine; always attach to
 - Registering a pyMHF hotkey (the `keyboard` library's global hook) made the game ignore the keyboard; removing it fixed it. Confirmed.
 - Teleport-receiver rule: active ship (`miPrimaryShip`) tech inventory held `SHIP_TELEPORT` with `FullyInstalled=True` and amount -1. Not yet checked against a ship that lacks the receiver.
 - `maTeleportEndpoints` returns a negative vector length (`__len__() should return >= 0`), so that field's offset or layout does not match this game build. Do not rely on it.
-- `mInventories[n]` indices do not obviously match NMS.py's `InventoryChoice` enum; the mapping from index to personal, freighter and container inventories is still to be worked out.
+- `mInventories[n]` follows NMS.py's `InventoryChoice` order after all; see `src/nms_qol/inventory_map.py` for the mapping and how each entry was established. Slots 12 to 21 are the ten storage containers.
+- NMS.py has no field for where the freighter is (only its transform matrix and an `IsOnboardOwnFreighter` check). The freighter 'same system' rule cannot be read directly yet.
 
 ## Logs
 

@@ -22,6 +22,9 @@ logger = logging.getLogger("inventory_spike")
 
 AUTO_DUMP_SECONDS = 30  # set to 0 to disable the periodic dump
 MAX_ITEMS_LOGGED = 5  # per inventory, to keep the log readable
+# Inventories logged in full (every item). mInventories[8] is the freighter tech
+# inventory; we need its complete list to find the matter beam tech id.
+FULL_DUMP = {("mInventories", 8)}
 
 # pyMHF implements hotkeys with the `keyboard` library, which installs a global
 # low-level keyboard hook. Under Wine/Proton that coincided with the game
@@ -60,9 +63,10 @@ def _dump() -> None:
 
     try:
         loc = ps.mLocation
+        ga = loc.GalacticAddress
         logger.info(
-            f"location: reality_index={loc.RealityIndex} "
-            f"galactic_address={loc.GalacticAddress}"
+            f"location: reality_index={loc.RealityIndex} system_index={ga.SolarSystemIndex} "
+            f"planet_index={ga.PlanetIndex} voxel=({ga.VoxelX},{ga.VoxelY},{ga.VoxelZ})"
         )
     except Exception:
         logger.exception("could not read location")
@@ -86,7 +90,7 @@ def _dump() -> None:
                     f"size={store.miWidth}x{store.miHeight} "
                     f"capacity={store.miCapacity} items={used}"
                 )
-                for i in range(min(used, MAX_ITEMS_LOGGED)):
+                for i in range(used if (group_name, idx) in FULL_DUMP else min(used, MAX_ITEMS_LOGGED)):
                     el = store.mStore[i]
                     logger.info(f"    {str(el.Id)} x{el.Amount}/{el.MaxAmount}")
             except Exception:

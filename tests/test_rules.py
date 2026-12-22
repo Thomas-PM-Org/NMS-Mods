@@ -37,3 +37,11 @@ def test_ship_denied_until_rule_defined():
 def test_every_denial_has_a_reason():
     for kind in InventoryKind:
         assert can_access(kind, WorldState()).reason
+
+
+def test_inventory_map_covers_ten_chests():
+    from nms_qol.inventory_map import CHEST_FIRST, CHEST_LAST, describe
+
+    assert CHEST_LAST - CHEST_FIRST + 1 == 10
+    assert describe(CHEST_FIRST)[0] == "Storage container 1"
+    assert describe(999)[1] == "open"
